@@ -1,0 +1,12 @@
+module dFlipFlop (
+    input clk, rst_n,
+    input [3:0] D,
+    output reg [3:0] Q 
+);
+
+always @(posedge clk or negedge rst_n) begin
+    if(~rst_n) Q <= 4'b0000;
+    else Q <= D;
+end
+
+endmodule
